@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Fuel Comparison</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js" defer></script>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Fuel Efficiency Comparison</h1>
+
+<nav class="navbar">
+<a href="index.html">Home</a>
+<a href="cars.html">Cars</a>
+<a href="comparison.html">Comparison</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+</nav>
+
+</header>
+
+<section>
+
+<canvas id="fuelChart"></canvas>
+
+</section>
+
+<section>
+
+<h2>Compare Cars</h2>
+
+<input type="range" min="1" max="3" value="1" id="carSlider" oninput="compareCar()">
+
+<p id="carInfo">Toyota Prius - 3.6L/100km</p>
+
+</section>
+
+<footer>
+<p>© 2026 EcoDrive Showroom</p>
+</footer>
+
+<script>
+
+const ctx=document.getElementById('fuelChart');
+
+new Chart(ctx,{
+
+type:'bar',
+
+data:{
+labels:['Prius','Aqua','Honda Fit'],
+datasets:[{
+label:'Fuel Consumption L/100km',
+data:[3.6,3.5,3.9]
+}]
+}
+
+});
+
+</script>
+
+</body>
+</html>
